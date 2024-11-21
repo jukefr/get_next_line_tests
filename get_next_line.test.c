@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/21 19:03:09 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/21 19:12:40 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/11/21 20:34:01 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "unity.h"
 #include "unity_internals.h"
 #include <fcntl.h>
+#include <stdlib.h>
 #include <unistd.h>
 
 void	setUp(void)
@@ -33,6 +34,7 @@ void	test(void)
 	actual_string = get_next_line(fd);
 	close(fd);
 	TEST_ASSERT_EQUAL_STRING("Scripts.com\n", actual_string);
+	free(actual_string);
 }
 
 int	main(void)
